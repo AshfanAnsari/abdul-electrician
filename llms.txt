@@ -1,6 +1,6 @@
 # Abdul Electrician
 
-Abdul Electrician is an electrician and lighting contractor in Bengaluru, India, run by Abdul (@abdulelectrician83). He provides home electrical services across all of Bengaluru and features electrical, lighting and home brands on social media.
+Abdul Electrician is an electrician and lighting contractor in Bengaluru, India, run by Abdul (@abdulelectrician83). He provides home electrical services across all of Bengaluru, sells the electrical tools he uses (orders run on WhatsApp), and features electrical, lighting and home brands on social media.
 
 ## Services
 - House wiring and rewiring (new construction and renovation)
