@@ -17,7 +17,7 @@
 @font-face{font-family:Caveat;src:url(assets/caveat.ttf) format('truetype');font-weight:400 700;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#0B0D12;--muted:#4A4F5A;--orange:#FF6B00;--pad:20px;--glass:rgba(255,255,255,.55);--line:rgba(11,13,18,.08);--shadow:0 12px 40px rgba(60,70,120,.10)}
-html{scroll-behavior:auto}
+html{scroll-behavior:auto;scrollbar-gutter:stable}
 body{font-family:Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden;font-weight:450;line-height:1.5}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:
  radial-gradient(60% 50% at 15% 0%,rgba(234,242,255,.9),transparent 70%),
@@ -31,52 +31,52 @@ img{display:block;max-width:100%}
 .script{font-family:Caveat,cursive;font-weight:700;background:linear-gradient(90deg,#38B6D3,#7C6CF0,#B45FD0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
 /* loader v2 — NiceCrate mechanics, Abdul glass identity */
-#loader{position:fixed;inset:0;z-index:200;background:radial-gradient(55% 45% at 20% 0%,rgba(56,182,211,.16),transparent 70%),radial-gradient(50% 45% at 90% 15%,rgba(180,95,208,.14),transparent 70%),radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px) 0 0/26px 26px,#0B0D12;color:#fff;overflow:hidden}
-#loader .l-logo{position:absolute;top:26px;left:28px;font-weight:800;font-size:19px;letter-spacing:-.02em}
-#loader .l-logo i{color:var(--orange);font-style:normal}
-#loader .l-beats{position:absolute;top:26px;right:28px;height:1.5em;overflow:hidden;text-align:right;font-weight:700;font-size:16px}
-#loader .l-beats .beat{height:1.5em;line-height:1.5em;white-space:nowrap}
-#loader .l-beats .beat b{font-family:ui-monospace,Menlo,monospace;font-weight:500;opacity:.6;margin-right:8px}
-#loader .l-caption{position:absolute;left:28px;bottom:28px;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;line-height:1.7}
-#loader .l-counter{position:absolute;right:28px;bottom:30px;display:flex;align-items:flex-start;font-size:clamp(72px,11vw,150px);font-weight:700;letter-spacing:-.03em;line-height:.95;font-variant-numeric:tabular-nums}
-#loader .l-col{height:.95em;overflow:hidden}
-#loader .l-strip{display:flex;flex-direction:column}
-#loader .l-strip span{height:.95em;line-height:.95em;display:block;flex:none}
-#loader .l-pct{font-size:.32em;margin-top:.18em;opacity:.85}
+#loader{position:fixed;inset:0;z-index:10;background:radial-gradient(55% 45% at 20% 0%,rgba(56,182,211,.16),transparent 70%),radial-gradient(50% 45% at 90% 15%,rgba(180,95,208,.14),transparent 70%),radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px) 0 0/26px 26px,#0B0D12;color:#fff;overflow:hidden}
+#loaderHud{position:fixed;inset:0;z-index:30;pointer-events:none;color:#fff}
+#loaderHud .l-logo{position:absolute;top:26px;left:28px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+#loaderHud .l-logo i{color:var(--orange);font-style:normal}
+#loaderHud .l-beats{position:absolute;top:26px;right:28px;height:1.5em;overflow:hidden;text-align:right;font-weight:700;font-size:16px}
+#loaderHud .l-beats .beat{height:1.5em;line-height:1.5em;white-space:nowrap}
+#loaderHud .l-beats .beat b{font-family:ui-monospace,Menlo,monospace;font-weight:500;opacity:.6;margin-right:8px}
+#loaderHud .l-caption{position:absolute;left:28px;bottom:28px;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;line-height:1.7}
+#loaderHud .l-counter{position:absolute;right:28px;bottom:30px;display:flex;align-items:flex-start;font-size:clamp(72px,11vw,150px);font-weight:700;letter-spacing:-.03em;line-height:.95;font-variant-numeric:tabular-nums}
+#loaderHud .l-col{height:.95em;overflow:hidden}
+#loaderHud .l-strip{display:flex;flex-direction:column}
+#loaderHud .l-strip span{height:.95em;line-height:.95em;display:block;flex:none}
+#loaderHud .l-pct{font-size:.32em;margin-top:.18em;opacity:.85}
 #loader .l-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,760px);height:min(70vh,520px);pointer-events:none}
 #loader .l-centre svg{width:100%;height:100%;overflow:visible}
-#loader .l-mini{position:fixed;inset:0;border-radius:18px;overflow:hidden;background:transparent;border:1.5px solid rgba(255,255,255,0)}
-#loader .l-mini .m-reveal{position:absolute;inset:0;clip-path:inset(0 100% 0 0);background:#fff}
-#loader .l-mini .m-reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 42%}
-#loader .l-mini .m-wire{position:absolute;inset:0;width:100%;height:100%}
-#loader .l-mini .m-wire .draw{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-#loader .l-mini .m-wire .fill-black{fill:#05070B;stroke:#fff;stroke-width:7;stroke-linejoin:round}
-#loader .l-mini .m-wire .thin{stroke-width:4.5;opacity:.8}
-@media(max-width:700px){#loader .l-logo{left:20px;top:20px}#loader .l-beats{right:20px;top:20px;font-size:14px}#loader .l-caption{left:20px;bottom:20px}#loader .l-counter{right:20px}#loader .l-mini .m-reveal img{object-position:62% 42%}}
+@media(max-width:700px){#loaderHud .l-logo{left:20px;top:20px}#loaderHud .l-beats{right:20px;top:20px;font-size:14px}#loaderHud .l-caption{left:20px;bottom:20px}#loaderHud .l-counter{right:20px}}
+#mmSkeleton{grid-area:1/1;z-index:3;pointer-events:none;opacity:0}
+#mmSkeleton svg{width:100%;height:100%;overflow:visible;display:block}
+#mmSkeleton .sk-body{fill:#05070B;stroke:#05070B;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#mmSkeleton .sk-draw{fill:none;stroke:#fff;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#mmSkeleton .sk-thin{opacity:.85}
+.subject-stack{position:absolute;right:0;bottom:0;width:100%;z-index:2;display:grid}
+.subject-stack>*{grid-area:1/1;width:100%;height:auto}
+.subject-colour{clip-path:inset(100% 0 0 0)}
+body.loading .hero-zone{z-index:20}
+body.loading .hero{box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 50px 140px rgba(0,0,0,.6)}
 /* glass typography */
 h1 .w-abdul{background:linear-gradient(90deg,#38B6D3,#7C6CF0,#B45FD0);-webkit-background-clip:text;background-clip:text;color:transparent}
 h1 .w-abdul .char{background:linear-gradient(90deg,#38B6D3,#7C6CF0,#B45FD0);background-size:500% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 h1 .char{display:inline-block;will-change:transform;padding-top:.1em;margin-top:-.1em}
-/* nav */
-nav{position:fixed;top:12px;left:12px;right:12px;z-index:100;border-radius:999px;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;max-width:1256px;margin:0 auto}
 .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%}
 .dots i:nth-child(1){background:#A9C7F5}.dots i:nth-child(2){background:#C4B5F2}.dots i:nth-child(3){background:#F2B8D0}
 .logo{font-weight:800;letter-spacing:-.02em;font-size:18px}.logo i{color:var(--orange);font-style:normal}
-nav .links{display:none;gap:26px;margin:0 auto;font-weight:600;font-size:15px}
-nav .links a:hover{opacity:.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .25s ease,box-shadow .25s ease}
 .btn:hover{transform:translateY(-2px)}
 .btn-black{background:var(--ink);color:#fff;margin-left:auto}
 .btn-orange{background:var(--orange);color:#fff;box-shadow:0 14px 34px rgba(255,107,0,.32)}
 .btn-glass{border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 /* hero */
-.hero-zone{padding:84px 10px 0}
-.hero{position:relative;border-radius:32px;overflow:hidden;min-height:calc(100svh - 94px);border:1px solid var(--line);
- background:radial-gradient(55% 60% at 85% 20%,rgba(243,239,255,.9),transparent 70%),radial-gradient(50% 55% at 10% 90%,rgba(234,242,255,.9),transparent 70%),rgba(255,255,255,.5)}
+.hero-zone{padding:0;position:relative}
+.hero{position:relative;isolation:isolate;background:#fff;border-radius:0;overflow:hidden;min-height:100svh;border:0;
+ background:radial-gradient(55% 60% at 85% 20%,rgba(243,239,255,.9),transparent 70%),radial-gradient(50% 55% at 10% 90%,rgba(234,242,255,.9),transparent 70%),#fff}
 .chrome{display:flex;align-items:center;gap:12px;padding:14px 20px;font-size:12px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
 .chrome .badge{margin-left:auto;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink)}
 .outline-word{position:absolute;top:30%;right:-4%;font-size:clamp(90px,17vw,240px);font-weight:800;letter-spacing:-.02em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(90,110,180,.35);pointer-events:none;white-space:nowrap}
-.hero-grid{position:relative;display:flex;flex-direction:column;padding:28px 20px 0}
+.hero-grid{position:relative;z-index:3;display:flex;flex-direction:column;padding:28px 20px 0}
 h1{font-size:clamp(42px,11.8vw,148px);font-weight:800;letter-spacing:-.02em;line-height:.92;text-transform:uppercase}
 h1 span{display:block;white-space:nowrap}
 .hero .script-word{font-size:clamp(44px,9vw,96px);line-height:1;transform:rotate(-3deg);margin-top:-.18em;display:inline-block}
@@ -85,8 +85,7 @@ h1 span{display:block;white-space:nowrap}
 .sub{font-size:17px;color:var(--muted);max-width:44ch;margin-top:16px}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .proof{margin-top:16px;font-size:14px;font-weight:700;color:var(--ink)}
-.subject{margin-top:8px;width:100%;height:auto}
-.chip{position:absolute;left:20px;bottom:20px;border-radius:16px;padding:12px 16px;font-weight:700;font-size:14px;display:none;align-items:center;gap:10px}
+.chip{z-index:4;position:absolute;left:20px;bottom:20px;border-radius:16px;padding:12px 16px;font-weight:700;font-size:14px;display:none;align-items:center;gap:10px}
 .arrow-btn{position:absolute;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;display:none;align-items:center;justify-content:center}
 .arrow-btn svg{width:20px;height:20px}
 /* sheet */
@@ -145,11 +144,9 @@ footer{padding:56px 0 40px;background:#fff}
 .no-js .reveal,.reduced .reveal{opacity:1}
 @media(min-width:1024px){
  :root{--pad:max(40px,6vw)}
- nav .links{display:flex}
- .hero-zone{padding:92px 16px 0}
- .hero{min-height:92svh}
+  .hero{min-height:100svh}
  .hero-grid{padding:56px 56px 0;max-width:700px;position:relative;z-index:3}
- .subject{position:absolute;right:-2%;bottom:0;width:min(58vw,760px);z-index:2;margin:0}
+ .subject-stack{right:-2%;width:min(58vw,760px)}
  .chip,.arrow-btn{display:inline-flex}
  .proof-grid{grid-template-columns:repeat(4,1fr)}
  .cards{grid-template-columns:repeat(3,1fr)}
@@ -162,13 +159,6 @@ footer{padding:56px 0 40px;background:#fff}
 </style>
 </head>
 <body>
-<nav class="glass" aria-label="Main">
- <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
- <a class="logo" href="#top">ABDUL<i>.</i></a>
- <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
- <a class="btn btn-black" href="https://wa.me/918318159372?text=Hi%20Abdul%2C%20I%20need%20an%20electrician.%20Sharing%20a%20photo%20of%20the%20problem.">Book a visit</a>
-</nav>
-
 <header class="hero-zone" id="top">
  <div class="hero" id="heroPanel">
   <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Design Works</span><span class="badge glass">ELECTRICIAN</span></div>
@@ -184,7 +174,20 @@ footer{padding:56px 0 40px;background:#fff}
    </div>
    <p class="proof">5.1L+ Facebook followers · Bengaluru · 9 AM–9 PM daily</p>
   </div>
-  <img class="subject" id="planeSubject" src="assets/abdul-cutout.webp" alt="Abdul Electrician reclining with headphones around his collar, holding up a multimeter" decoding="async" fetchpriority="high">
+  <div class="subject-stack" id="planeSubject">
+   <img class="subject-ghost" width="1312" height="807" src="assets/abdul-cutout.webp" alt="Abdul Electrician reclining with headphones around his collar, holding up a multimeter" decoding="async" fetchpriority="high">
+   <img class="subject-colour" width="1312" height="807" src="assets/abdul-cutout.webp" alt="" aria-hidden="true" decoding="async">
+   <div id="mmSkeleton" aria-hidden="true"><svg viewBox="0 0 1312 807" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(168,12) scale(0.88,0.826)">
+    <path class="sk-draw" d="M100 78 L100 14" stroke="#05070B"/><circle class="sk-draw" cx="100" cy="10" r="6" stroke="#05070B"/>
+    <path class="sk-body" d="M10 96 Q10 62 52 60 L148 60 Q190 62 190 96 L196 364 Q196 416 140 418 L60 418 Q4 416 4 364 Z"/>
+    <rect class="sk-draw" x="38" y="92" width="124" height="118" rx="12"/>
+    <path class="sk-draw" d="M52 158 L80 158 L94 120 L110 188 L124 142 L150 142"/>
+    <circle class="sk-draw" cx="100" cy="326" r="52"/><path class="sk-draw" d="M100 326 L134 294"/>
+    <path class="sk-draw sk-thin" d="M58 272 A52 52 0 0 1 142 272"/>
+    <circle class="sk-draw sk-thin" cx="62" cy="248" r="9"/><circle class="sk-draw sk-thin" cx="100" cy="248" r="9"/><circle class="sk-draw sk-thin" cx="138" cy="248" r="9"/>
+    <path class="sk-draw sk-thin" d="M62 382 H138"/>
+   </g></svg></div>
+  </div>
   <a class="chip glass" id="planeChip" href="#work">Project Collection <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></a>
   <a class="arrow-btn glass" href="#work" aria-label="See work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9"/></svg></a>
  </div>
@@ -315,20 +318,18 @@ footer{padding:56px 0 40px;background:#fff}
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
    a.addEventListener('click',function(e){
     var target=document.querySelector(a.getAttribute('href'));
-    if(target){e.preventDefault();lenis.scrollTo(target,{offset:-70});}
+    if(target){e.preventDefault();lenis.scrollTo(target,{offset:-10});}
    });
   });
   // Sharplink shrink + sheet rise
   gsap.to('#heroPanel',{scale:0.94,borderRadius:'32px',ease:'none',
-   scrollTrigger:{trigger:'#sheet',start:'top bottom',end:'top 35%',scrub:0.6}});
+   scrollTrigger:{trigger:'#sheet',start:'top 82%',end:'top 35%',scrub:0.6}});
   // Hero planes parallax
   var heroST={trigger:'.hero-zone',start:'top top',end:'bottom top',scrub:0.6};
   gsap.to('#planeWord',{yPercent:12,ease:'none',scrollTrigger:heroST});
   gsap.to('#planeSubject',{yPercent:6,ease:'none',scrollTrigger:Object.assign({},heroST)});
   gsap.to('#planeHead',{yPercent:-4,ease:'none',scrollTrigger:Object.assign({},heroST)});
   gsap.to('#planeChip',{yPercent:-8,ease:'none',scrollTrigger:Object.assign({},heroST)});
-  // Nav shrink
-  gsap.to('nav',{scale:0.98,ease:'none',scrollTrigger:{start:80,end:240,scrub:0.6}});
   // Reveals
   gsap.utils.toArray('.reveal').forEach(function(el){
    gsap.fromTo(el,{opacity:0,y:24},{opacity:1,y:0,duration:0.7,ease:'power3.out',
@@ -336,110 +337,111 @@ footer{padding:56px 0 40px;background:#fff}
   });
  }
  if(seen){ startMotion(); return; }
- // Opening v2: rolling counter + MorphSVG bolt->line->frame + hero-clone handoff
- var loader=document.createElement('div'); loader.id='loader'; loader.setAttribute('aria-hidden','true');
+ // Opening v4 — Neon architecture: hero laid out at final 100vw x 100svh
+ // from frame zero, ONE element, transform scale only (never clone, never
+ // layout-small-then-up). Loader-bg z10 / hero z20 / HUD z30.
+ var heroPanel=document.getElementById('heroPanel');
+ var ghostImg=heroPanel.querySelector('.subject-ghost');
+ var colourImg=heroPanel.querySelector('.subject-colour');
+ var skel=document.getElementById('mmSkeleton');
  var strip='<div class="l-col"><div class="l-strip">'+[0,1,2,3,4,5,6,7,8,9,0].map(function(n){return '<span>'+n+'</span>'}).join('')+'</div></div>';
- loader.innerHTML=
-'<div class="l-mini" id="lMini">'
-  +'<div class="m-reveal" id="mReveal"><img src="assets/flow-abdul.webp" alt=""></div>'
-  +'<svg class="m-wire" id="mWire" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
-  // body contour strokes (hero present as lines from the start)
-  +'<path class="draw thin" d="M760 300 Q800 210 900 205 Q1005 210 1020 310 Q1030 390 960 430"/>'
-  +'<path class="draw thin" d="M700 470 Q850 400 1040 430 Q1240 470 1300 640 L1310 900"/>'
-  +'<path class="draw thin" d="M430 900 Q520 640 760 560 Q980 500 1080 700 L1120 900"/>'
-  +'<path class="draw thin" d="M180 900 Q260 700 520 660 Q760 640 900 780"/>'
-  +'<circle class="draw thin" cx="905" cy="455" r="52"/><circle class="draw thin" cx="1010" cy="450" r="52"/>'
-  // multimeter: black body forms first, white strokes draw details
-  +'<path class="fill-black" id="mmBody" d="M400 300 Q400 262 442 258 L548 258 Q590 262 590 300 L600 590 Q600 640 545 645 L445 645 Q390 640 390 590 Z"/>'
-  +'<path class="draw" d="M495 258 L495 168"/><circle class="draw" cx="495" cy="158" r="9"/>'
-  +'<rect class="draw" x="428" y="300" width="134" height="128" rx="14"/>'
-  +'<path class="draw" d="M442 368 L472 368 L488 332 L510 398 L526 356 L548 356"/>'
-  +'<circle class="draw" cx="495" cy="525" r="58"/><path class="draw" d="M495 525 L532 492"/>'
-  +'<path class="draw thin" d="M445 470 A58 58 0 0 1 545 470"/>'
-  +'<circle class="draw thin" cx="448" cy="455" r="11"/><circle class="draw thin" cx="495" cy="455" r="11"/><circle class="draw thin" cx="542" cy="455" r="11"/>'
-  +'<path class="draw thin" d="M445 612 H545"/>'
-  +'</svg></div>'
-  +'<div class="l-logo">ABDUL<i>.</i></div>'
+ var loader=document.createElement('div'); loader.id='loader'; loader.setAttribute('aria-hidden','true');
+ loader.innerHTML='<div class="l-centre"><svg viewBox="0 0 600 400" fill="none" aria-hidden="true">'
+  +'<defs><linearGradient id="boltGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B6D3"/><stop offset=".55" stop-color="#FF6B00"/><stop offset="1" stop-color="#B45FD0"/></linearGradient></defs>'
+  +'<path id="morphShape" d="M318 60 L252 218 L298 218 L282 340 L356 176 L308 176 Z" fill="rgba(255,107,0,.18)" stroke="url(#boltGrad)" stroke-width="5" stroke-linejoin="round"/>'
+  +'<path id="morphLine" d="M40 197 H560 V203 H40 Z" stroke="#fff" stroke-width="1" style="visibility:hidden"/>'
+  +'</svg></div>';
+ var hud=document.createElement('div'); hud.id='loaderHud'; hud.setAttribute('aria-hidden','true');
+ hud.innerHTML='<div class="l-logo">ABDUL<i>.</i></div>'
   +'<div class="l-beats"><div class="l-beatstack">'
   +'<div class="beat"><b>(01/03)</b>Fault found</div>'
   +'<div class="beat"><b>(02/03)</b>Fixed</div>'
   +'<div class="beat"><b>(03/03)</b>Certified</div>'
   +'</div></div>'
   +'<div class="l-caption">Fault found.<br>Fixed. Certified.</div>'
-  +'<div class="l-centre"><svg viewBox="0 0 600 400" fill="none" aria-hidden="true">'
-  +'<defs><linearGradient id="boltGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B6D3"/><stop offset=".55" stop-color="#FF6B00"/><stop offset="1" stop-color="#B45FD0"/></linearGradient></defs>'
-  +'<path id="morphShape" d="M318 60 L252 218 L298 218 L282 340 L356 176 L308 176 Z" fill="rgba(255,107,0,.18)" stroke="url(#boltGrad)" stroke-width="5" stroke-linejoin="round"/>'
-  +'<path id="morphLine" d="M40 197 H560 V203 H40 Z" stroke="#fff" stroke-width="1" style="visibility:hidden"/>'
-  +'<path id="morphFrame" d="M58 34 H542 Q566 34 566 58 V342 Q566 366 542 366 H58 Q34 366 34 342 V58 Q34 34 58 34 Z" stroke="rgba(255,255,255,.85)" stroke-width="1.5" style="visibility:hidden"/>'
-  +'</svg></div>'
   +'<div class="l-counter">'+strip+strip+strip+'<span class="l-pct">%</span></div>';
- document.body.appendChild(loader);
+ document.body.appendChild(loader); document.body.appendChild(hud);
+ document.body.classList.add('loading');
  try{sessionStorage.setItem('abdul-loader','1')}catch(e){}
- document.documentElement.style.overflow='hidden';
- var mobile=innerWidth<700, cloneScale=mobile?0.62:0.44;
- var strips=loader.querySelectorAll('.l-strip');
+ document.documentElement.style.overflow='hidden'; scrollTo(0,0);
+ var mobile=innerWidth<700;
+ var cloneScale=mobile?0.76:Math.min(660,Math.max(280,innerWidth*0.44))/innerWidth;
+ var startRadius=Math.round(18/cloneScale); // radius compensation: visual 18px at initial scale
+ // skeleton/ghost state of the real hero (white rectangle, black skeleton)
+ gsap.set(heroPanel,{scale:cloneScale,borderRadius:startRadius+'px',transformOrigin:'50% 50%',
+  clipPath:'inset(49.6% 30% round '+startRadius+'px)',willChange:'transform'});
+ gsap.set(ghostImg,{opacity:.20,filter:'grayscale(1)'});
+ gsap.set(colourImg,{clipPath:'inset(100% 0 0 0)'});
+ gsap.set('#planeHead',{opacity:.28,filter:'grayscale(1)'});
+ gsap.set('.chrome',{opacity:.3,filter:'grayscale(1)'});
+ gsap.set(['#planeChip','.arrow-btn'],{opacity:0});
+ gsap.set('#planeWord',{opacity:.55});
+ var skPaths=skel.querySelectorAll('.sk-draw');
+ skPaths.forEach(function(pth){ var L=pth.getTotalLength(); pth.style.strokeDasharray=L; pth.style.strokeDashoffset=L; });
+ gsap.set(skel,{opacity:1});
+ gsap.set(skel.querySelector('.sk-body'),{opacity:0,scale:.94,transformOrigin:'256px 200px'});
+ var strips=hud.querySelectorAll('.l-strip');
  var counter={value:0};
  function drawCounter(){
-  var v=counter.value;
-  var d=[v/100,(v/10)%10,v%10];
+  var v=counter.value, d=[v/100,(v/10)%10,v%10];
   strips.forEach(function(st,i){ st.style.transform='translateY('+(-(d[i]/11*100))+'%)'; });
  }
  drawCounter();
- // hero arrival prep (SplitText chars hidden behind masks via yPercent)
- var splitA=new SplitText('h1 .w-abdul',{type:'chars',charsClass:'char'});document.querySelector('h1 .w-abdul').style.background='none';
- var splitE=new SplitText('h1 .w-electrician',{type:'chars',charsClass:'char'});
- splitA.chars.forEach(function(c,i){ c.style.backgroundPosition=(splitA.chars.length>1?(i/(splitA.chars.length-1)*100):0)+'% 0'; });
- var allChars=splitA.chars.concat(splitE.chars);
- gsap.set(allChars,{yPercent:130,opacity:0});
- gsap.set('nav',{y:-90,opacity:0});
- gsap.set('#lMini',{scale:cloneScale,transformOrigin:'50% 50%'});
- // wireframe draw prep
- var wirePaths=loader.querySelectorAll('#mWire .draw');
- wirePaths.forEach(function(pth){ var L=pth.getTotalLength(); pth.style.strokeDasharray=L; pth.style.strokeDashoffset=L; });
- gsap.set('#mmBody',{opacity:0,scale:.92,transformOrigin:'495px 450px'});
- var done=false;
+ var done=false, motionStarted=false, tl=null;
  function finish(){
   if(done) return; done=true;
-  loader.remove();
+  loader.remove(); hud.remove(); skel.remove(); colourImg.remove();
+  document.body.classList.remove('loading');
   document.documentElement.style.overflow='';
-  gsap.set(['nav'],{clearProps:'transform,opacity'});
-  startMotion();
+  gsap.set(heroPanel,{clearProps:'transform,borderRadius,clipPath,willChange'});
+  gsap.set([ghostImg,'#planeHead','.chrome','#planeChip','.arrow-btn','#planeWord'],{clearProps:'opacity,filter'});
+  if(!motionStarted){ motionStarted=true; startMotion(); }
  }
- var tl=gsap.timeline({defaults:{ease:'power3.out'},onComplete:finish});
- // chrome in
- tl.from(['.l-logo','.l-beats','.l-caption','.l-counter'],{yPercent:60,opacity:0,duration:.6,stagger:.05},0);
- // counter bursts with pauses at 33 / 66
- tl.to(counter,{value:33,duration:.75,ease:'abdulBurst',onUpdate:drawCounter},.1);
- tl.to(counter,{value:66,duration:.75,ease:'abdulBurst',onUpdate:drawCounter},1.05);
- tl.to(counter,{value:100,duration:.6,ease:'abdulBurst',onUpdate:drawCounter},2.0);
- // beats roll in sync
- tl.to('.l-beatstack',{yPercent:-33.333,duration:.45,ease:'power3.inOut'},1.0);
- tl.to('.l-beatstack',{yPercent:-66.666,duration:.45,ease:'power3.inOut'},1.95);
- // MorphSVG: bolt pulse -> line -> rectangle frame
- tl.from('#morphShape',{scale:.4,opacity:0,transformOrigin:'50% 50%',duration:.45,ease:'back.out(3)'},.12);
- tl.to('#morphShape',{scale:1.12,duration:.16,ease:'power2.out',yoyo:true,repeat:1,transformOrigin:'50% 50%'},.6);
- tl.to('#morphShape',{morphSVG:'#morphLine',fill:'rgba(255,107,0,0)',duration:.5,ease:'expo.inOut'},.95);
- tl.to('#morphShape',{morphSVG:'#morphFrame',duration:.65,ease:'expo.inOut'},1.4);
- // rectangle border locks in; hero starts being seen AS it forms:
- // black multimeter + body contour wireframe draw inside the frame
- tl.to('#lMini',{borderColor:'rgba(255,255,255,.85)',duration:.4},1.55);
- tl.to('#mmBody',{opacity:1,scale:1,duration:.5,ease:'power3.out'},1.6);
- tl.to(wirePaths,{strokeDashoffset:0,duration:.55,ease:'power2.inOut',stagger:{each:.028,from:'end'}},1.6);
- // white/glass fill sweeps in: wireframe becomes the real Flow image
- tl.to('#mReveal',{clipPath:'inset(0 0% 0 0)',duration:.75,ease:'expo.inOut'},2.45);
- tl.to('#mWire',{opacity:0,duration:.45,ease:'power2.out'},2.75);
- tl.to('.l-centre',{opacity:0,duration:.35},2.6);
- tl.to(['.l-logo','.l-beats','.l-caption','.l-counter'],{opacity:0,y:-24,duration:.4,ease:'power2.in',stagger:.03},2.7);
- // handoff: frame scales toward full viewport, real hero swaps in
- tl.to('#lMini',{scale:1,borderRadius:0,borderColor:'rgba(255,255,255,0)',duration:1.0,ease:'abdulHandoff'},2.85);
- tl.to(loader,{backgroundColor:'rgba(11,13,18,0)',duration:.5},3.3);
- tl.to('#lMini',{opacity:0,duration:.45,ease:'power2.out'},3.55);
- // arrival: nav descends, SplitText chars, ScrambleText eyebrow
- tl.to('nav',{y:0,opacity:1,duration:.65,ease:'power3.out'},3.35);
- tl.to(allChars,{yPercent:0,opacity:1,duration:.8,ease:'expo.out',stagger:.028},3.45);
- tl.to('#eyebrowText',{duration:.9,scrambleText:{text:'ELECTRICAL WORKS · BENGALURU',chars:'01·—/ABDEL',speed:.55}},3.55);
- addEventListener('resize',function(){ if(!done) tl.progress(1); },{once:true});
- setTimeout(finish,5200);
+ function startTimeline(){
+  if(done) return;
+  var splitA=new SplitText('h1 .w-abdul',{type:'chars',charsClass:'char'});document.querySelector('h1 .w-abdul').style.background='none';
+  var splitE=new SplitText('h1 .w-electrician',{type:'chars',charsClass:'char'});
+  splitA.chars.forEach(function(c,i){ c.style.backgroundPosition=(splitA.chars.length>1?(i/(splitA.chars.length-1)*100):0)+'% 0'; });
+  var allChars=splitA.chars.concat(splitE.chars);
+  tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.from(['.l-logo','.l-beats','.l-caption','.l-counter'],{yPercent:60,opacity:0,duration:.55,stagger:.05},0);
+  // counter bursts, pauses at 33 / 66
+  tl.to(counter,{value:33,duration:.65,ease:'abdulBurst',onUpdate:drawCounter},.1);
+  tl.to(counter,{value:66,duration:.65,ease:'abdulBurst',onUpdate:drawCounter},.95);
+  tl.to(counter,{value:100,duration:.55,ease:'abdulBurst',onUpdate:drawCounter},1.8);
+  tl.to('.l-beatstack',{yPercent:-33.333,duration:.4,ease:'power3.inOut'},.9);
+  tl.to('.l-beatstack',{yPercent:-66.666,duration:.4,ease:'power3.inOut'},1.75);
+  // bolt pulse -> line
+  tl.from('#morphShape',{scale:.4,opacity:0,transformOrigin:'50% 50%',duration:.4,ease:'back.out(3)'},.1);
+  tl.to('#morphShape',{scale:1.12,duration:.14,ease:'power2.out',yoyo:true,repeat:1,transformOrigin:'50% 50%'},.52);
+  tl.to('#morphShape',{morphSVG:'#morphLine',fill:'rgba(255,107,0,0)',duration:.45,ease:'expo.inOut'},.82);
+  // rectangle forms: real white hero opens from the line, skeleton inside
+  tl.to(heroPanel,{clipPath:'inset('+(mobile?'10%':'0%')+' 0% round '+startRadius+'px)',duration:.65,ease:'expo.inOut'},1.15);
+  tl.to('.l-centre',{opacity:0,duration:.3},1.3);
+  tl.to(skel.querySelector('.sk-body'),{opacity:1,scale:1,duration:.45,ease:'power3.out'},1.3);
+  tl.to(skPaths,{strokeDashoffset:0,duration:.5,ease:'power2.inOut',stagger:.035},1.3);
+  // colour reveal bottom-to-top UNDER the wireframe; lines sit over colour
+  tl.to(colourImg,{clipPath:'inset(0% 0 0 0)',duration:.6,ease:'expo.inOut'},2.2);
+  tl.to(['#planeHead','.chrome'],{opacity:1,filter:'grayscale(0)',duration:.6,ease:'power2.inOut'},2.2);
+  tl.to('#planeWord',{opacity:1,duration:.6},2.2);
+  tl.fromTo(allChars,{yPercent:16,opacity:.35},{yPercent:0,opacity:1,duration:.65,ease:'expo.out',stagger:.02},2.25);
+  tl.to(skel,{opacity:0,duration:.45,ease:'power2.out'},3.0); // ~0.2s after colour lands
+  // HUD clears, hero scales to full viewport (mobile clip opens in sync)
+  tl.to(['.l-logo','.l-beats','.l-caption','.l-counter'],{opacity:0,y:-24,duration:.35,ease:'power2.in',stagger:.03},2.95);
+  tl.to(heroPanel,{scale:1,borderRadius:'0px',clipPath:'inset(0% 0% round 0px)',duration:1.25,ease:'abdulHandoff'},3.05);
+  tl.to(loader,{opacity:0,duration:.55,ease:'power2.out'},3.7);
+  tl.to(['#planeChip','.arrow-btn'],{opacity:1,duration:.5},4.15);
+  tl.call(finish,null,4.32);
+  tl.to('#eyebrowText',{duration:.85,scrambleText:{text:'ELECTRICAL WORKS · BENGALURU',chars:'01·—/ABDEL',speed:.55}},4.32);
+ }
+ // wait fonts + image decode before SplitText (bounded, never blocks forever)
+ var ready=Promise.all([
+  document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),
+  ghostImg.decode?ghostImg.decode().catch(function(){}):Promise.resolve()
+ ]);
+ Promise.race([ready,new Promise(function(r){setTimeout(r,1200)})]).then(startTimeline);
+ addEventListener('resize',function(){ if(!done&&tl) tl.progress(1); },{once:true});
+ setTimeout(finish,5600);
 })();
 </script>
 </body>
