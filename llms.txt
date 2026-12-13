@@ -1,28 +1,18 @@
 # Abdul Electrician
 
-Abdul Electrician is an electrician and lighting contractor in Bengaluru, India, run by Abdul (@abdulelectrician83). He provides home electrical services across all of Bengaluru, sells the electrical tools he uses (orders run on WhatsApp), and features electrical, lighting and home brands on social media.
+Abdul Electrician is an electrician in Bengaluru, Karnataka, based in Electronic City and serving homes across Bengaluru. Open 9 AM–9 PM every day.
 
 ## Services
-- House wiring and rewiring (new construction and renovation)
-- Ceiling and hanging light installation (chandeliers, pendant lights)
-- Interior and decorative lighting setup
-- Switchboard, MCB and distribution board work
-- Inverter and UPS installation and wiring
-- Fan installation (ceiling, wall, exhaust)
-- Fault finding and electrical repairs
-- Smart switch and smart home electrical setup
-- Full-home electrical fitting for interiors
+- Power tripping faults (MCB, RCCB, overload)
+- Fan and light repair
+- Inverter, battery and changeover wiring
+- Full house wiring and rewiring
+- Cove, profile and decorative lighting
+- Switchboard and socket repairs
 
-## Key facts
-- Service area: Bengaluru, whole city (service-area business)
-- Phone / WhatsApp: +91 83181 59372
-- Email: abdulelectrician78@gmail.com
-- Hours: Monday to Sunday, 9 AM - 9 PM
-- Facebook: over 5.1 lakh (512,780) followers
-- Instagram: @abdulelectrician83, 476+ posts
-- Brand promotions: paid promotions and product features for electrical, lighting and home brands; managed by Neha (@Nehayunica)
+## Booking
+WhatsApp a photo of the problem to +91 83181 59372 and book a visit. Quote is given before work starts.
+Phone: +91 83181 59372
 
-## Links
-- Website: https://ashfanansari.github.io/abdul-electrician/
-- Instagram: https://www.instagram.com/abdulelectrician83
-- Facebook: https://www.facebook.com/Abdulelectrician83
+## About
+Abdul is a Bengaluru electrician and creator with 5.1 lakh+ Facebook followers. For brand features, manager Neha — DM for paid promotion.
