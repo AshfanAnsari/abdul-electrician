@@ -30,14 +30,31 @@ img{display:block;max-width:100%}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);box-shadow:var(--shadow)}
 .script{font-family:Caveat,cursive;font-weight:700;background:linear-gradient(90deg,#38B6D3,#7C6CF0,#B45FD0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
-/* loader */
-#loader{position:fixed;inset:0;z-index:200;background:radial-gradient(60% 50% at 20% 0%,#EAF2FF,transparent 70%),radial-gradient(55% 45% at 90% 20%,#F3EFFF,transparent 70%),#fff;padding:32px var(--pad)}
-#loader .steps{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;line-height:2.1}
-#loader .steps span{display:block;opacity:0;transform:translateY(8px)}
-#loader .steps b{color:var(--orange)}
-#loader .pct{position:absolute;right:24px;bottom:8px;font-size:clamp(64px,14vw,120px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
-#loader .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:20px;padding:18px 26px;font-weight:800;font-size:24px;letter-spacing:-.02em}
-#loader .card i{color:var(--orange);font-style:normal}
+/* loader v2 — NiceCrate mechanics, Abdul glass identity */
+#loader{position:fixed;inset:0;z-index:200;background:radial-gradient(55% 45% at 20% 0%,rgba(56,182,211,.16),transparent 70%),radial-gradient(50% 45% at 90% 15%,rgba(180,95,208,.14),transparent 70%),radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px) 0 0/26px 26px,#0B0D12;color:#fff;overflow:hidden}
+#loader .l-logo{position:absolute;top:26px;left:28px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+#loader .l-logo i{color:var(--orange);font-style:normal}
+#loader .l-beats{position:absolute;top:26px;right:28px;height:1.5em;overflow:hidden;text-align:right;font-weight:700;font-size:16px}
+#loader .l-beats .beat{height:1.5em;line-height:1.5em;white-space:nowrap}
+#loader .l-beats .beat b{font-family:ui-monospace,Menlo,monospace;font-weight:500;opacity:.6;margin-right:8px}
+#loader .l-caption{position:absolute;left:28px;bottom:28px;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;line-height:1.7}
+#loader .l-counter{position:absolute;right:28px;bottom:14px;display:flex;align-items:flex-start;font-size:clamp(72px,11vw,150px);font-weight:700;letter-spacing:-.03em;line-height:.95;font-variant-numeric:tabular-nums}
+#loader .l-col{height:.95em;overflow:hidden}
+#loader .l-strip{display:flex;flex-direction:column}
+#loader .l-strip span{height:.95em;line-height:.95em;display:block;flex:none}
+#loader .l-pct{font-size:.32em;margin-top:.18em;opacity:.85}
+#loader .l-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,760px);height:min(70vh,520px);pointer-events:none}
+#loader .l-centre svg{width:100%;height:100%;overflow:visible}
+#loader .l-mini{position:fixed;inset:0;border-radius:18px;overflow:hidden;opacity:0;visibility:hidden;box-shadow:0 0 0 200vmax #0B0D12;background:radial-gradient(55% 60% at 85% 20%,rgba(243,239,255,.95),transparent 70%),radial-gradient(50% 55% at 10% 90%,rgba(234,242,255,.95),transparent 70%),#fff;color:var(--ink)}
+#loader .l-mini .m-grid{padding:9vh 6vw}
+#loader .l-mini h2{font-size:clamp(42px,11.8vw,148px);font-weight:800;letter-spacing:-.02em;line-height:.92;text-transform:uppercase}
+#loader .l-mini h2 span{display:block}
+#loader .l-mini img{position:absolute;right:-2%;bottom:0;width:min(58vw,760px)}
+@media(max-width:700px){#loader .l-logo{left:20px;top:20px}#loader .l-beats{right:20px;top:20px;font-size:14px}#loader .l-caption{left:20px;bottom:20px}#loader .l-counter{right:20px}#loader .l-mini img{width:96vw;right:-18%}}
+/* glass typography */
+h1 .w-abdul{background:linear-gradient(90deg,#38B6D3,#7C6CF0,#B45FD0);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .w-abdul .char{background:linear-gradient(90deg,#38B6D3,#7C6CF0,#B45FD0);background-size:500% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .char{display:inline-block;will-change:transform;padding-top:.1em;margin-top:-.1em}
 /* nav */
 nav{position:fixed;top:12px;left:12px;right:12px;z-index:100;border-radius:999px;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;max-width:1256px;margin:0 auto}
 .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%}
@@ -59,7 +76,7 @@ nav .links a:hover{opacity:.6}
 .outline-word{position:absolute;top:30%;right:-4%;font-size:clamp(90px,17vw,240px);font-weight:800;letter-spacing:-.02em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(90,110,180,.35);pointer-events:none;white-space:nowrap}
 .hero-grid{position:relative;display:flex;flex-direction:column;padding:28px 20px 0}
 h1{font-size:clamp(42px,11.8vw,148px);font-weight:800;letter-spacing:-.02em;line-height:.92;text-transform:uppercase}
-h1 span{display:block}
+h1 span{display:block;white-space:nowrap}
 .hero .script-word{font-size:clamp(44px,9vw,96px);line-height:1;transform:rotate(-3deg);margin-top:-.18em;display:inline-block}
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 16px;font-size:12px;font-weight:700;letter-spacing:.14em;margin-top:18px}
 .pill svg{width:13px;height:13px;flex:none}
@@ -153,11 +170,11 @@ footer{padding:56px 0 40px;background:#fff}
 <header class="hero-zone" id="top">
  <div class="hero" id="heroPanel">
   <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Design Works</span><span class="badge glass">ELECTRICIAN</span></div>
-  <div class="outline-word" id="planeWord" aria-hidden="true">ABDUL</div>
+  <div class="outline-word" id="planeWord" aria-hidden="true">PORTFOLIO</div>
   <div class="hero-grid" id="planeHead">
-   <h1><span>Abdul</span><span>Electrician</span></h1>
+   <h1><span class="w-abdul">Abdul</span><span class="w-electrician">Electrician</span></h1>
    <span class="script script-word">Portfolio</span>
-   <div><span class="pill glass"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>ELECTRICAL WORKS · BENGALURU</span></div>
+   <div><span class="pill glass"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span id="eyebrowText">ELECTRICAL WORKS · BENGALURU</span></span></div>
    <p class="sub">House wiring, lighting and repairs in Bengaluru. WhatsApp a photo of the problem, book a visit.</p>
    <div class="cta-row">
     <a class="btn btn-orange" href="https://wa.me/918318159372?text=Hi%20Abdul%2C%20I%20need%20an%20electrician.%20Sharing%20a%20photo%20of%20the%20problem.">Book on WhatsApp</a>
@@ -264,6 +281,10 @@ footer{padding:56px 0 40px;background:#fff}
 <script src="assets/lenis.min.js"></script>
 <script src="assets/gsap.min.js"></script>
 <script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/CustomEase.min.js"></script>
+<script src="assets/SplitText.min.js"></script>
+<script src="assets/ScrambleTextPlugin.min.js"></script>
+<script src="assets/MorphSVGPlugin.min.js"></script>
 <script>
 (function(){
  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -277,7 +298,9 @@ footer{padding:56px 0 40px;background:#fff}
   });
  });
  if(reduced || !window.gsap){ document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity=1}); return; }
- gsap.registerPlugin(ScrollTrigger);
+ gsap.registerPlugin(ScrollTrigger,CustomEase,SplitText,ScrambleTextPlugin,MorphSVGPlugin);
+ CustomEase.create('abdulHandoff','M0,0 C0.87,0 0.13,1 1,1');
+ CustomEase.create('abdulBurst','M0,0 C0.22,1 0.36,1 1,1');
  // Loader (JS-added; content visible without JS)
  var seen=false; try{seen=sessionStorage.getItem('abdul-loader')}catch(e){}
  var heroImg=document.getElementById('planeSubject');
@@ -311,25 +334,80 @@ footer{padding:56px 0 40px;background:#fff}
   });
  }
  if(seen){ startMotion(); return; }
+ // Opening v2: rolling counter + MorphSVG bolt->line->frame + hero-clone handoff
  var loader=document.createElement('div'); loader.id='loader'; loader.setAttribute('aria-hidden','true');
- loader.innerHTML='<div class="steps"><span><b>(01)</b> Fault found</span><span><b>(02)</b> Fixed</span><span><b>(03)</b> Certified</span></div><div class="card glass">ABDUL<i>.</i></div><div class="pct">000</div>';
+ var strip='<div class="l-col"><div class="l-strip">'+[0,1,2,3,4,5,6,7,8,9,0].map(function(n){return '<span>'+n+'</span>'}).join('')+'</div></div>';
+ loader.innerHTML=
+  '<div class="l-mini" id="lMini"><div class="m-grid"><h2><span class="w-abdul" style="background:linear-gradient(90deg,#38B6D3,#7C6CF0,#B45FD0);-webkit-background-clip:text;background-clip:text;color:transparent">Abdul</span><span>Electrician</span></h2></div><img src="assets/abdul-cutout.webp" alt=""></div>'
+  +'<div class="l-logo">ABDUL<i>.</i></div>'
+  +'<div class="l-beats"><div class="l-beatstack">'
+  +'<div class="beat"><b>(01/03)</b>Fault found</div>'
+  +'<div class="beat"><b>(02/03)</b>Fixed</div>'
+  +'<div class="beat"><b>(03/03)</b>Certified</div>'
+  +'</div></div>'
+  +'<div class="l-caption">Fault found.<br>Fixed. Certified.</div>'
+  +'<div class="l-centre"><svg viewBox="0 0 600 400" fill="none" aria-hidden="true">'
+  +'<defs><linearGradient id="boltGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B6D3"/><stop offset=".55" stop-color="#FF6B00"/><stop offset="1" stop-color="#B45FD0"/></linearGradient></defs>'
+  +'<path id="morphShape" d="M318 60 L252 218 L298 218 L282 340 L356 176 L308 176 Z" fill="rgba(255,107,0,.18)" stroke="url(#boltGrad)" stroke-width="5" stroke-linejoin="round"/>'
+  +'<path id="morphLine" d="M40 197 H560 V203 H40 Z" stroke="#fff" stroke-width="1" style="visibility:hidden"/>'
+  +'<path id="morphFrame" d="M58 34 H542 Q566 34 566 58 V342 Q566 366 542 366 H58 Q34 366 34 342 V58 Q34 34 58 34 Z" stroke="rgba(255,255,255,.85)" stroke-width="1.5" style="visibility:hidden"/>'
+  +'</svg></div>'
+  +'<div class="l-counter">'+strip+strip+strip+'<span class="l-pct">%</span></div>';
  document.body.appendChild(loader);
  try{sessionStorage.setItem('abdul-loader','1')}catch(e){}
- var pct=loader.querySelector('.pct'), card=loader.querySelector('.card'), t0=performance.now();
- gsap.to(loader.querySelectorAll('.steps span'),{opacity:1,y:0,duration:0.22,stagger:0.26,ease:'power2.out'});
- var decoded = heroImg.decode ? heroImg.decode().catch(function(){}) : Promise.resolve();
- function tick(now){
-  var p=Math.min(1,(now-t0)/1400);
-  pct.textContent=String(Math.round(p*100)).padStart(3,'0');
-  if(p<1){requestAnimationFrame(tick);return;}
-  decoded.then(function(){
-   var r=card.getBoundingClientRect(), h=document.getElementById('heroPanel').getBoundingClientRect();
-   gsap.to(card,{scale:Math.max(h.width/r.width,h.height/r.height),borderRadius:'32px',duration:0.55,ease:'power4.inOut'});
-   gsap.to(loader,{opacity:0,duration:0.55,ease:'power2.inOut',delay:0.15,onComplete:function(){loader.remove();startMotion();}});
-  });
+ document.documentElement.style.overflow='hidden';
+ var mobile=innerWidth<700, cloneScale=mobile?0.62:0.44;
+ var strips=loader.querySelectorAll('.l-strip');
+ var counter={value:0};
+ function drawCounter(){
+  var v=counter.value;
+  var d=[v/100,(v/10)%10,v%10];
+  strips.forEach(function(st,i){ st.style.transform='translateY('+(-(d[i]/11*100))+'%)'; });
  }
- requestAnimationFrame(tick);
- setTimeout(function(){ if(document.body.contains(loader)){loader.remove();startMotion();} },2100);
+ drawCounter();
+ // hero arrival prep (SplitText chars hidden behind masks via yPercent)
+ var splitA=new SplitText('h1 .w-abdul',{type:'chars',charsClass:'char'});document.querySelector('h1 .w-abdul').style.background='none';
+ var splitE=new SplitText('h1 .w-electrician',{type:'chars',charsClass:'char'});
+ splitA.chars.forEach(function(c,i){ c.style.backgroundPosition=(splitA.chars.length>1?(i/(splitA.chars.length-1)*100):0)+'% 0'; });
+ var allChars=splitA.chars.concat(splitE.chars);
+ gsap.set(allChars,{yPercent:130,opacity:0});
+ gsap.set('nav',{y:-90,opacity:0});
+ gsap.set('#lMini',{scale:cloneScale,transformOrigin:'50% 50%'});
+ var done=false;
+ function finish(){
+  if(done) return; done=true;
+  loader.remove();
+  document.documentElement.style.overflow='';
+  gsap.set(['nav'],{clearProps:'transform,opacity'});
+  startMotion();
+ }
+ var tl=gsap.timeline({defaults:{ease:'power3.out'},onComplete:finish});
+ // chrome in
+ tl.from(['.l-logo','.l-beats','.l-caption','.l-counter'],{yPercent:60,opacity:0,duration:.6,stagger:.05},0);
+ // counter bursts with pauses at 33 / 66
+ tl.to(counter,{value:33,duration:.75,ease:'abdulBurst',onUpdate:drawCounter},.1);
+ tl.to(counter,{value:66,duration:.75,ease:'abdulBurst',onUpdate:drawCounter},1.05);
+ tl.to(counter,{value:100,duration:.6,ease:'abdulBurst',onUpdate:drawCounter},2.0);
+ // beats roll in sync
+ tl.to('.l-beatstack',{yPercent:-33.333,duration:.45,ease:'power3.inOut'},1.0);
+ tl.to('.l-beatstack',{yPercent:-66.666,duration:.45,ease:'power3.inOut'},1.95);
+ // MorphSVG: bolt pulse -> line -> frame
+ tl.from('#morphShape',{scale:.4,opacity:0,transformOrigin:'50% 50%',duration:.45,ease:'back.out(3)'},.12);
+ tl.to('#morphShape',{scale:1.12,duration:.16,ease:'power2.out',yoyo:true,repeat:1,transformOrigin:'50% 50%'},.6);
+ tl.to('#morphShape',{morphSVG:'#morphLine',fill:'rgba(255,107,0,0)',duration:.55,ease:'expo.inOut'},1.0);
+ tl.to('#morphShape',{morphSVG:'#morphFrame',duration:.7,ease:'expo.inOut'},1.6);
+ // mini hero fills the frame, chrome exits
+ tl.to('#lMini',{autoAlpha:1,duration:.45,ease:'power2.out'},2.35);
+ tl.to(['.l-logo','.l-beats','.l-caption','.l-counter','.l-centre'],{opacity:0,y:-24,duration:.4,ease:'power2.in',stagger:.03},2.55);
+ // handoff: clone scales to full viewport
+ tl.to('#lMini',{scale:1,borderRadius:0,duration:1.05,ease:'abdulHandoff'},2.6);
+ tl.to(loader,{backgroundColor:'rgba(11,13,18,0)',duration:.5},3.15);
+ // arrival: nav descends, SplitText chars, ScrambleText eyebrow
+ tl.to('nav',{y:0,opacity:1,duration:.65,ease:'power3.out'},3.0);
+ tl.to(allChars,{yPercent:0,opacity:1,duration:.8,ease:'expo.out',stagger:.028},3.1);
+ tl.to('#eyebrowText',{duration:.9,scrambleText:{text:'ELECTRICAL WORKS · BENGALURU',chars:'01·—/ABDEL',speed:.55}},3.2);
+ addEventListener('resize',function(){ if(!done) tl.progress(1); },{once:true});
+ setTimeout(finish,5200);
 })();
 </script>
 </body>
